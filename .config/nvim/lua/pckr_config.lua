@@ -16,7 +16,56 @@ end
 
 bootstrap_pckr()
 
+-- Проставляю, чтобы можно было вызывать vim-скрипты через "runtime"
+vim.cmd("set runtimepath^=~/.vim runtimepath+=~/.vim/after")
+-- Проставляет базовые опции + конфигурация плагинов
+vim.cmd("source ~/.vimrc")
+
+-- pckr.add отключает loadplugins, из-за чего не работает
+-- загрузка vim-плагинов из ~/.vim/pack/.
+-- pckr.add отключает packpath
 require('pckr').add{
+    'nvim-treesitter/nvim-treesitter';
+    'catppuccin/nvim';
+    'safv12/andromeda.vim';
+    'andyl/vim-textobj-elixir';
+    'powerman/vim-plugin-AnsiEsc';
+    'edkolev/erlang-motions';
+    'gleam-lang/gleam.vim';
+    'kana/vim-textobj-user';
+    'kristijanhusak/vim-dadbod-ui';
+    'letorbi/vim-colors-modern-borland';
+    'aklt/plantuml-syntax';
+    's3rvac/vim-syntax-redminewiki.git';
+    'regularhunter/builder-dark.vim';
+    'tibabit/vim-templates';
+    'tpope/vim-commentary';
+    'tpope/vim-dadbod';
+    'tpope/vim-fugitive';
+    {'hrsh7th/vim-vsnip',
+      -- После загрузки плагина проставляем настройки.
+      -- vimscript обращается к функциям vsnip#func
+      config = function()
+        vim.cmd("runtime vsnip.vim")
+      end
+    };
+    'hrsh7th/vim-vsnip-integ';
+    'elixir-editors/vim-elixir';
+    {'prabirshrestha/vim-lsp',
+      config = function()
+        -- ls.vim выполняет packadd unused
+        -- unused лежит в pack/*/opt/
+        -- т.к. pckr.add затирает packpath, то значение модифицируем тут
+        vim.cmd("set packpath+=~/.vim")
+        vim.cmd("runtime ls.vim")
+      end,
+      requires = {
+        'hrsh7th/vim-vsnip',
+        'hrsh7th/vim-vsnip-integ'
+      }
+    };
+    'vimwiki/vimwiki';
+    'w0ng/vim-hybrid';
     'sainnhe/everforest';
     'projekt0n/caret.nvim';
     'necrogoru/shades-of-purple.nvim';
@@ -29,12 +78,15 @@ require('pckr').add{
         "MunifTanjim/nui.nvim",
         "nvim-lua/plenary.nvim",
         "sindrets/diffview.nvim",
-        "stevearc/dressing.nvim", -- Recommended but not required. Better UI for pickers.
-        "nvim-tree/nvim-web-devicons", -- Recommended but not required. Icons in discussion tree.
+        -- Recommended but not required. Better UI for pickers.
+        "stevearc/dressing.nvim",
+        -- Recommended but not required. Icons in discussion tree.
+        "nvim-tree/nvim-web-devicons",
       },
       run = function() require("gitlab.server").build() end, -- Builds the Go binary
       config = function()
-        require("diffview") -- We require some global state from diffview
+        -- We require some global state from diffview
+        require("diffview")
         require("gitlab").setup()
       end
     },
@@ -49,10 +101,6 @@ require('pckr').add{
     }
 }
 
--- Активация pckr (lazy тоже) отключает loadplugins, из-за чего не работают
--- vim-плагины
-vim.cmd("set loadplugins")
-vim.cmd("set runtimepath^=~/.vim runtimepath+=~/.vim/after")
-vim.cmd("let &packpath=&runtimepath")
-vim.cmd("source ~/.vimrc")
+-- Т.к. colorscheme может вызвать <plug>#foo, то лучше вызвать здесь
+vim.cmd("runtime colorscheme/colorscheme.vim")
 
