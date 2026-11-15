@@ -16,6 +16,8 @@ end
 
 bootstrap_pckr()
 
+local cmd = require('pckr.loader.cmd')
+
 -- Проставляю, чтобы можно было вызывать vim-скрипты через "runtime"
 vim.cmd("set runtimepath^=~/.vim runtimepath+=~/.vim/after")
 -- Проставляет базовые опции + конфигурация плагинов
@@ -64,7 +66,9 @@ require('pckr').add{
         'hrsh7th/vim-vsnip-integ'
       }
     };
-    'vimwiki/vimwiki';
+    {'vimwiki/vimwiki',
+      cond = cmd('VimwikiIndex')
+    };
     'w0ng/vim-hybrid';
     'sainnhe/everforest';
     'projekt0n/caret.nvim';
