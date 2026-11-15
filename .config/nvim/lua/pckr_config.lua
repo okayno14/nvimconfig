@@ -27,32 +27,8 @@ vim.cmd("source ~/.vimrc")
 -- загрузка vim-плагинов из ~/.vim/pack/.
 -- pckr.add отключает packpath
 require('pckr').add{
-    'nvim-treesitter/nvim-treesitter';
-    'catppuccin/nvim';
-    'safv12/andromeda.vim';
-    'andyl/vim-textobj-elixir';
-    'powerman/vim-plugin-AnsiEsc';
-    'edkolev/erlang-motions';
-    'gleam-lang/gleam.vim';
-    'kana/vim-textobj-user';
-    'kristijanhusak/vim-dadbod-ui';
-    'letorbi/vim-colors-modern-borland';
-    'aklt/plantuml-syntax';
-    's3rvac/vim-syntax-redminewiki.git';
-    'regularhunter/builder-dark.vim';
-    'tibabit/vim-templates';
-    'tpope/vim-commentary';
-    'tpope/vim-dadbod';
-    'tpope/vim-fugitive';
-    {'hrsh7th/vim-vsnip',
-      -- После загрузки плагина проставляем настройки.
-      -- vimscript обращается к функциям vsnip#func
-      config = function()
-        vim.cmd("runtime vsnip.vim")
-      end
-    };
+    -- lsp
     'hrsh7th/vim-vsnip-integ';
-    'elixir-editors/vim-elixir';
     {'prabirshrestha/vim-lsp',
       config = function()
         -- ls.vim выполняет packadd unused
@@ -66,16 +42,35 @@ require('pckr').add{
         'hrsh7th/vim-vsnip-integ'
       }
     };
+
+    -- syntax
+    'nvim-treesitter/nvim-treesitter';
+    'kana/vim-textobj-user';
+    'andyl/vim-textobj-elixir';
+    'powerman/vim-plugin-AnsiEsc';
+    'edkolev/erlang-motions';
+    'gleam-lang/gleam.vim';
+    'aklt/plantuml-syntax';
+    's3rvac/vim-syntax-redminewiki.git';
+    'elixir-editors/vim-elixir';
+
+    --utils
+    'kristijanhusak/vim-dadbod-ui';
+    'tibabit/vim-templates';
+    'tpope/vim-commentary';
+    'tpope/vim-dadbod';
+    'tpope/vim-fugitive';
+    {'hrsh7th/vim-vsnip',
+      -- После загрузки плагина проставляем настройки.
+      -- vimscript обращается к функциям vsnip#func
+      config = function()
+        vim.cmd("runtime vsnip.vim")
+      end
+    };
     {'vimwiki/vimwiki',
       cond = cmd('VimwikiIndex')
     };
-    'w0ng/vim-hybrid';
-    'sainnhe/everforest';
-    'projekt0n/caret.nvim';
-    'necrogoru/shades-of-purple.nvim';
     'chentoast/marks.nvim';
-    'mitander/flume.nvim';
-    'rezniqov/soviet.nvim';
     {
       "harrisoncramer/gitlab.nvim",
       requires = {
@@ -93,7 +88,7 @@ require('pckr').add{
         require("diffview")
         require("gitlab").setup()
       end
-    },
+    };
     {
       "denialofsandwich/sudo.nvim",
       requires = {
@@ -102,7 +97,19 @@ require('pckr').add{
       config = function()
         require("sudo").setup({commands = true})
       end
-    }
+    };
+
+    -- colorscheme
+    'catppuccin/nvim';
+    'safv12/andromeda.vim';
+    'letorbi/vim-colors-modern-borland';
+    'regularhunter/builder-dark.vim';
+    'w0ng/vim-hybrid';
+    'sainnhe/everforest';
+    'projekt0n/caret.nvim';
+    'necrogoru/shades-of-purple.nvim';
+    'mitander/flume.nvim';
+    'rezniqov/soviet.nvim'
 }
 
 -- Т.к. colorscheme может вызвать <plug>#foo, то лучше вызвать здесь
