@@ -68,7 +68,10 @@ require('pckr').add{
       end
     };
     {'vimwiki/vimwiki',
-      cond = cmd('VimwikiIndex')
+      cond = cmd('VimwikiIndex'),
+      requires = {
+          "mattn/calendar-vim"
+      }
     };
     'chentoast/marks.nvim';
     {
